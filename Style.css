@@ -1,0 +1,292 @@
+/* Police globale et fond */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f5f5f5;
+    line-height: 1.6;
+    /* Dégradé + image floue pour l'arrière-plan */
+    background: linear-gradient(135deg, #0f172a 0%, #111827 40%, #4b5563 100%);
+    background-attachment: fixed;
+}
+
+/* En-tête */
+.header {
+    background: radial-gradient(circle at top, #22c55e 0%, #0f172a 60%);
+    padding: 40px 20px 60px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(34, 197, 94, 0.25);
+    border-radius: 50%;
+    top: -70px;
+    right: -40px;
+    filter: blur(10px);
+}
+
+.header-content h1 {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.header-content p {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #d1d5db;
+}
+
+/* Barre de navigation */
+.navbar {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #1f2937;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    gap: 20px;
+}
+
+.navbar a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    font-size: 0.9rem;
+}
+
+.navbar a:hover {
+    background: #22c55e;
+    color: #0f172a;
+    transform: translateY(-1px);
+}
+
+/* Conteneur principal */
+.container {
+    max-width: 1100px;
+    margin: 30px auto 60px auto;
+    padding: 0 15px;
+}
+
+/* Cartes de jeu */
+.game-card {
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 18px;
+    margin-bottom: 35px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px;
+    position: relative;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    border: 1px solid #1f2937;
+    overflow: hidden;
+}
+
+.game-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 55%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Badge de classement */
+.rank-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #22c55e;
+    color: #0f172a;
+    font-weight: bold;
+    padding: 6px 16px;
+    border-radius: 999px;
+    z-index: 2;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+}
+
+/* Partie média (image + vidéo) */
+.game-media {
+    z-index: 1;
+}
+
+.game-media img {
+    width: 100%;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* Wrapper pour les vidéos responsives */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #1f2937;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Infos du jeu */
+.game-info {
+    z-index: 1;
+}
+
+.game-info h2 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.genre {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: #e5e7eb;
+}
+
+.note {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.note span {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+/* Points forts */
+.highlights {
+    list-style: none;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+.highlights li {
+    margin-bottom: 4px;
+    position: relative;
+    padding-left: 18px;
+}
+
+.highlights li::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 0.6rem;
+    color: #22c55e;
+}
+
+/* Pied de page */
+.footer {
+    border-top: 1px solid #1f2937;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.97);
+    position: relative;
+}
+
+.footer-text {
+    margin-right: 10px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+.footer-text .author {
+    font-weight: bold;
+    color: #e5e7eb;
+}
+
+.footer-logo {
+    height: 30px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 800px) {
+    .game-card {
+        grid-template-columns: 1fr;
+    }
+
+    .header-content h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Images YouTube cliquables */
+.youtube-link {
+    display: block;
+    margin-top: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.youtube-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(34, 197, 94, 0.4);
+}
+
+.youtube-link::after {
+    content: "▶ PLAY";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(34, 197, 94, 0.9);
+    color: #0f172a;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.youtube-link:hover::after {
+    opacity: 1;
+}
+
+.youtube-thumbnail {
+    width: 100%;
+    height: auto;
+    display: block;
+}
